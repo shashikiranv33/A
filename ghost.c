@@ -1,3 +1,4 @@
+1111111111111
 #include <stdio.h>
 #include <stdlib.h>
 struct node {
@@ -155,16 +156,16 @@ int main() {
             case 4: deleteValue(); break;
             case 5: count(); break;
             case 6: display(); break;
-            case 7: exitList();
-                    return 0;
+            case 7: exitList(); return 0;
             default: printf("Invalid choice\n");
         }
     }
     return 0;
 }
 
-#2..
-#include <stdio.h>
+
+2........
+    #include <stdio.h>
 #include <stdlib.h>
 struct node {
     int data;
@@ -304,35 +305,36 @@ int main() {
         printf("Enter choice: ");
         scanf("%d", &choice);
         switch (choice) {
-            case 1: printf("Enter value and position: ");
+            case 1:
+                printf("Enter value and position: ");
                 scanf("%d%d", &value, &pos);
-                insert(value, pos);
-                break;
-            case 2: printf("Enter position: ");
+                insert(value, pos); break;
+            case 2:
+                printf("Enter position: ");
                 scanf("%d", &pos);
-                deletePos(pos);
-                break;
-            case 3: printf("Enter value: ");
+                deletePos(pos); break;
+            case 3:
+                printf("Enter value: ");
                 scanf("%d", &value);
-                search(value);
-                break;
-            case 4: printf("Enter value: ");
+                search(value); break;
+            case 4:
+                printf("Enter value: ");
                 scanf("%d", &value);
-                deleteValue(value);
-                break;
+                deleteValue(value); break;
             case 5: count(); break;
             case 6: display(); break;
-            case 7: freeList();
+            case 7:
+                freeList();
                 printf("Memory released. Exiting...\n");
                 return 0;
-            default:
-                printf("Invalid choice\n");
+            default: printf("Invalid choice\n");
         }
     }
 }
 
-#3...
-#include <stdio.h>
+
+3.......
+    #include <stdio.h>
 #include <stdlib.h>
 struct node {
     int row, col, value;
@@ -386,8 +388,7 @@ void displayMatrix() {
     for(i = 0; i < r; i++) {
         for(j = 0; j < c; j++) {
             temp = head;
-            while(temp != NULL &&
-                  (temp->row != i || temp->col != j)) {
+            while(temp != NULL && (temp->row != i || temp->col != j)) {
                 temp = temp->next;
             }
             if(temp != NULL)
@@ -421,20 +422,18 @@ int main() {
         switch(choice) {
             case 1: create(); break;
             case 2: displayList(); break;
-            case 3: if(r == 0 || c == 0)
+            case 3:
+                if(r == 0 || c == 0)
                     printf("Create matrix first\n");
                 else
                     displayMatrix();
                 break;
-            case 4: freeList();
-                return 0;
-            default:
-                printf("Invalid choice\n");
+            case 4: freeList(); return 0;
+            default: printf("Invalid choice\n");
         }
     }
-}  
-#4....
-  #include <stdio.h>
+}
+4.....#include <stdio.h>
 #include <stdlib.h>
 struct node {
     int info;
@@ -447,30 +446,26 @@ NODE insert(NODE t, int x) {
         t = (NODE)malloc(sizeof(struct node));
         t->info = x;
         t->lchild = t->rchild = NULL;
-    }
-    else if (x < t->info)
+    } else if (x < t->info)
         t->lchild = insert(t->lchild, x);
     else
         t->rchild = insert(t->rchild, x);
     return t;
 }
 void inorder(NODE t) {
-    if (t == NULL)
-        return;
+    if (t == NULL) return;
     inorder(t->lchild);
     printf("%d ", t->info);
     inorder(t->rchild);
 }
 void preorder(NODE t) {
-    if (t == NULL)
-        return;
+    if (t == NULL) return;
     printf("%d ", t->info);
     preorder(t->lchild);
     preorder(t->rchild);
 }
 void postorder(NODE t) {
-    if (t == NULL)
-        return;
+    if (t == NULL) return;
     postorder(t->lchild);
     postorder(t->rchild);
     printf("%d ", t->info);
@@ -482,7 +477,8 @@ int main() {
         printf("Enter choice: ");
         scanf("%d", &ch);
         switch (ch) {
-            case 1: printf("Enter N: ");
+            case 1:
+                printf("Enter N: ");
                 scanf("%d", &n);
                 printf("Enter %d elements: ", n);
                 for (i = 0; i < n; i++) {
@@ -490,7 +486,8 @@ int main() {
                     root = insert(root, x);
                 }
                 break;
-            case 2: printf("Inorder  : ");
+            case 2:
+                printf("Inorder  : ");
                 inorder(root);
                 printf("\nPreorder : ");
                 preorder(root);
@@ -499,226 +496,263 @@ int main() {
                 printf("\n");
                 break;
             case 3: return 0;
-            default:
-                printf("Invalid choice\n");
+            default: printf("Invalid choice\n");
         }
     }
-}  
-#5...
-  #include <stdio.h>
+}
+5.......
+    #include <stdio.h>
 #include <stdlib.h>
-
-typedef struct Node {
-    int data;
-    struct Node *left, *right;
-} Node;
-
-Node *insert(Node *r, int x) {
-    if (!r) {
-        r = malloc(sizeof(Node));
-        r->data = x;
-        r->left = r->right = NULL;
-    } else if (x < r->data) r->left = insert(r->left, x);
-    else if (x > r->data) r->right = insert(r->right, x);
-    return r;
+struct node {
+    int info;
+    struct node *lchild, *rchild;
+};
+typedef struct node *NODE;
+NODE root = NULL;
+NODE insert(NODE t, int x) {
+    if (t == NULL) {
+        t = (NODE)malloc(sizeof(struct node));
+        t->info = x;
+        t->lchild = t->rchild = NULL;
+    } else if (x < t->info)
+        t->lchild = insert(t->lchild, x);
+    else
+        t->rchild = insert(t->rchild, x);
+    return t;
 }
-
-int search(Node *r, int key) {
-    if (!r) return 0;
-    if (r->data == key) return 1;
-    return key < r->data ? search(r->left, key) : search(r->right, key);
+void search(int key) {
+    NODE cur = root;
+    while (cur != NULL) {
+        if (key == cur->info) {
+            printf("Search successful\n");
+            return;
+        }
+        if (key < cur->info)
+            cur = cur->lchild;
+        else
+            cur = cur->rchild;
+    }
+    printf("Search not successful\n");
 }
-
-void freeTree(Node *r) {
-    if (r) { freeTree(r->left); freeTree(r->right); free(r); }
+int main() {
+    int ch, n, x, i;
+    while (1) {
+        printf("\n1.Create  2.Search  3.Exit\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1:
+                printf("Enter N: ");
+                scanf("%d", &n);
+                printf("Enter %d elements: ", n);
+                for (i = 0; i < n; i++) {
+                    scanf("%d", &x);
+                    root = insert(root, x);
+                }
+                break;
+            case 2:
+                printf("Enter key: ");
+                scanf("%d", &x);
+                search(x);
+                break;
+            case 3: return 0;
+            default: printf("Invalid choice\n");
+        }
+    }
 }
-
-int main(void) {
-    int a[] = {6, 9, 5, 2, 8, 15, 24, 14, 7};
-    Node *root = NULL;
-    int ch, key;
-    do {
-        printf("\n1.Create BST 2.Search 3.Exit\nChoice: ");
-        if (scanf("%d", &ch) != 1) break;
-        if (ch == 1) {
-            freeTree(root); root = NULL;
-            for (int i = 0; i < 9; i++) root = insert(root, a[i]);
-            printf("BST created\n");
-        } else if (ch == 2) {
-            printf("Enter key: "); scanf("%d", &key);
-            printf(search(root, key) ? "Element found\n" : "Element not found\n");
-        } else if (ch == 3) {
-            freeTree(root); root = NULL;
-        } else printf("Invalid choice\n");
-    } while (ch != 3);
-    freeTree(root);
-    return 0;
-}
-#6....
-  #include <stdio.h>
+6...
+    #include <stdio.h>
 #include <stdlib.h>
-
-typedef struct Node {
-    int data;
-    struct Node *left, *right;
-} Node;
-
-Node *insert(Node *r, int x) {
-    if (!r) {
-        r = malloc(sizeof(Node));
-        r->data = x;
-        r->left = r->right = NULL;
-    } else if (x < r->data) r->left = insert(r->left, x);
-    else if (x > r->data) r->right = insert(r->right, x);
-    return r;
+struct node {
+    int info;
+    struct node *lchild, *rchild;
+};
+typedef struct node *NODE;
+NODE root = NULL;
+// Function to insert elements into BST
+NODE insert(NODE t, int x) {
+    if (t == NULL) {
+        t = (NODE)malloc(sizeof(struct node));
+        t->info = x;
+        t->lchild = t->rchild = NULL;
+    } else if (x < t->info)
+        t->lchild = insert(t->lchild, x);
+    else
+        t->rchild = insert(t->rchild, x);
+    return t;
 }
-
-int minimum(Node *r) {
-    while (r->left) r = r->left;
-    return r->data;
+// Function to find minimum and maximum
+void minMax() {
+    NODE cur = root;
+    if (root == NULL) {
+        printf("Tree is empty\n");
+        return;
+    }
+    // Find minimum element
+    while (cur->lchild != NULL)
+        cur = cur->lchild;
+    printf("Minimum element = %d\n", cur->info);
+    // Start again from root
+    cur = root;
+    // Find maximum element
+    while (cur->rchild != NULL)
+        cur = cur->rchild;
+    printf("Maximum element = %d\n", cur->info);
 }
-
-int maximum(Node *r) {
-    while (r->right) r = r->right;
-    return r->data;
+int main() {
+    int ch, n, x, i;
+    while (1) {
+        printf("\n1.Create  2.Find Min & Max  3.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1:
+                printf("Enter N: ");
+                scanf("%d", &n);
+                printf("Enter %d elements: ", n);
+                for (i = 0; i < n; i++) {
+                    scanf("%d", &x);
+                    root = insert(root, x);
+                }
+                break;
+            case 2: minMax(); break;
+            case 3: return 0;
+            default: printf("Invalid choice\n");
+        }
+    }
 }
-
-void freeTree(Node *r) {
-    if (r) { freeTree(r->left); freeTree(r->right); free(r); }
-}
-
-int main(void) {
-    int a[] = {6, 9, 5, 2, 8, 15, 24, 14, 7, 5, 2};
-    Node *root = NULL;
-    int ch;
-    do {
-        printf("\n1.Create BST and show min/max 2.Exit\nChoice: ");
-        if (scanf("%d", &ch) != 1) break;
-        if (ch == 1) {
-            freeTree(root); root = NULL;
-            for (int i = 0; i < 11; i++) root = insert(root, a[i]);
-            printf("Minimum element: %d\n", minimum(root));
-            printf("Maximum element: %d\n", maximum(root));
-        } else if (ch == 2) {
-            freeTree(root); root = NULL;
-        } else printf("Invalid choice\n");
-    } while (ch != 2);
-    freeTree(root);
-    return 0;
-}
-#7..
-  #include <stdio.h>
-
+77....
+    #include <stdio.h>
 void heapify(int a[], int n, int i) {
-    int largest = i, left = 2 * i + 1, right = 2 * i + 2, temp;
-    if (left < n && a[left] > a[largest]) largest = left;
-    if (right < n && a[right] > a[largest]) largest = right;
+    int largest = i, l = 2 * i + 1, r = 2 * i + 2, t;
+    if (l < n && a[l] > a[largest]) largest = l;
+    if (r < n && a[r] > a[largest]) largest = r;
     if (largest != i) {
-        temp = a[i]; a[i] = a[largest]; a[largest] = temp;
+        t = a[i];
+        a[i] = a[largest];
+        a[largest] = t;
         heapify(a, n, largest);
     }
 }
-
-int main(void) {
-    int a[100], n;
-    printf("Enter number of elements: ");
+int main() {
+    int a[50], n, i;
+    printf("Enter n: ");
     scanf("%d", &n);
-    if (n < 1 || n > 100) { printf("Invalid size\n"); return 0; }
-    printf("Enter elements: ");
-    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (int i = n / 2 - 1; i >= 0; i--) heapify(a, n, i);
-    printf("Max Heap: ");
-    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    for (i = n / 2 - 1; i >= 0; i--)
+        heapify(a, n, i);
+    printf("Max heap: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
     printf("\n");
     return 0;
 }
-
-  #8..
-  #include <stdio.h>
-
-int main(void) {
-    int table[100], m, n, key, index;
-    printf("Enter hash table size (m): ");
-    scanf("%d", &m);
-    if (m < 1 || m > 100) { printf("Invalid size\n"); return 0; }
-    for (int i = 0; i < m; i++) table[i] = -1;   /* -1 means empty */
-    printf("Enter number of keys: ");
+88....
+    #include <stdio.h>
+#include <string.h>
+#define M 10
+struct record {
+    int id, flag;
+    char name[20];
+} ht[M];
+int main() {
+    FILE *in;
+    int n, i, id, loc;
+    char name[20];
+    printf("Enter number of records (max 10): ");
     scanf("%d", &n);
-    for (int i = 0; i < n; i++) {
-        printf("Enter 4-digit key: ");
-        scanf("%d", &key);
-        if (key < 1000 || key > 9999) { printf("Not a 4-digit key\n"); continue; }
-        index = key % m;                          /* H(K) = K mod m */
-        int start = index;
-        while (table[index] != -1) {              /* linear probing */
-            index = (index + 1) % m;
-            if (index == start) break;
+    if (n < 0 || n > M) {
+        printf("Cannot proceed\n");
+        return 0;
+    }
+    in = fopen("Input.txt", "r");
+    if (in == NULL) {
+        printf("Cannot open file\n");
+        return 0;
+    }
+    for (i = 0; i < n; i++) {
+        if (fscanf(in, "%d %19s", &id, name) != 2) {
+            printf("Invalid or insufficient records in file\n");
+            break;
         }
-        if (table[index] == -1) {
-            table[index] = key;
-            printf("Key %d stored at address %02d\n", key, index);
-        } else printf("Hash table is full; key %d not inserted\n", key);
+        loc = id % M;
+        while (ht[loc].flag == 1) {
+            printf("Collision at %d\n", loc);
+            loc = (loc + 1) % M;
+        }
+        ht[loc].id = id;
+        strcpy(ht[loc].name, name);
+        ht[loc].flag = 1;
+        printf("The address of record %d is %02d\n", i + 1, loc);
     }
-    printf("\nAddress\tKey\n");
-    for (int i = 0; i < m; i++)
-        if (table[i] != -1) printf("%02d\t%d\n", i, table[i]);
+    fclose(in);
+    printf("\nThe hash table contents are:\n");
+    for (i = 0; i < M; i++) {
+        if (ht[i].flag == 1)
+            printf("%02d\t%d\t%s\n", i, ht[i].id, ht[i].name);
+        else
+            printf("%02d\t##\n", i);
+    }
     return 0;
 }
-  #9.....
-  #include <stdio.h>
 
-int main(void) {
-    int a[20][20], visited[20] = {0}, q[20];
-    int n, start, front = 0, rear = 0;
-    printf("Enter number of cities: ");
-    scanf("%d", &n);
-    if (n < 1 || n > 20) { printf("Invalid number\n"); return 0; }
-    printf("Enter adjacency matrix:\n");
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++) scanf("%d", &a[i][j]);
-    printf("Enter starting city (0 to %d): ", n - 1);
-    scanf("%d", &start);
-    if (start < 0 || start >= n) { printf("Invalid start\n"); return 0; }
-    visited[start] = 1;
-    q[rear++] = start;
-    printf("Reachable cities using BFS: ");
-    while (front < rear) {
-        int v = q[front++];
-        printf("%d ", v);
-        for (int i = 0; i < n; i++)
-            if (a[v][i] && !visited[i]) {
-                visited[i] = 1;
-                q[rear++] = i;
+
+9.....#include <stdio.h>
+void bfs(int a[10][10], int n, int u) {
+    int f = 0, r = -1, q[10], s[10] = {0};
+    q[++r] = u;
+    s[u] = 1;
+    printf("Nodes visited from %d: ", u);
+    while (f <= r) {
+        u = q[f++];
+        printf("%d ", u);
+        for (int v = 0; v < n; v++) {
+            if (a[u][v] == 1 && s[v] == 0) {
+                s[v] = 1;
+                q[++r] = v;
             }
+        }
     }
     printf("\n");
-    return 0;
 }
-  #10...
-  #include <stdio.h>
-
-int a[20][20], visited[20], n;
-
-void DFS(int v) {
-    visited[v] = 1;
-    printf("%d ", v);
-    for (int i = 0; i < n; i++)
-        if (a[v][i] && !visited[i]) DFS(i);
-}
-
-int main(void) {
-    int start;
-    printf("Enter number of cities: ");
+int main() {
+    int a[10][10], n;
+    printf("Enter no. of nodes: ");
     scanf("%d", &n);
-    if (n < 1 || n > 20) { printf("Invalid number\n"); return 0; }
     printf("Enter adjacency matrix:\n");
     for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++) scanf("%d", &a[i][j]);
-    printf("Enter starting city (0 to %d): ", n - 1);
-    scanf("%d", &start);
-    if (start < 0 || start >= n) { printf("Invalid start\n"); return 0; }
-    printf("Reachable cities using DFS: ");
-    DFS(start);
-    printf("\n");
+        for (int j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    for (int source = 0; source < n; source++)
+        bfs(a, n, source);
+    return 0;
+}
+
+
+
+10.....#include <stdio.h>
+int a[10][10], s[10], n;
+void dfs(int u) {
+    s[u] = 1;
+    printf("%d ", u);
+    for (int v = 0; v < n; v++)
+        if (a[u][v] == 1 && s[v] == 0)
+            dfs(v);
+}
+int main() {
+    printf("Enter no. of nodes: ");
+    scanf("%d", &n);
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    for (int source = 0; source < n; source++) {
+        for (int i = 0; i < n; i++)
+            s[i] = 0;
+        printf("Nodes visited from %d: ", source);
+        dfs(source);
+        printf("\n");
+    }
     return 0;
 }
